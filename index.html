@@ -1,0 +1,64 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全齡輔具體驗展示中心 Mockup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@0.258.0/dist/lucide.min.js"></script>
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-gray-100">
+<div id="root"></div>
+<script type="text/babel">
+const { useState } = React;
+const { Star, MapPin, Phone, Globe, Clock, Share2, Bookmark, Navigation, Search, Menu, X, MessageCircle, ThumbsUp, Image: ImageIcon } = lucideIcons;
+
+function ActionButton({ icon, label, active = false }) {
+  return (
+    <button className={`flex flex-col items-center justify-center min-w-[60px] py-1 ${active ? 'text-blue-600' : 'text-blue-500 hover:text-blue-700'}`}>
+      <div className={`p-2 rounded-full border ${active ? 'bg-blue-600 text-white border-blue-600' : 'border-blue-500'}`}>{icon}</div>
+      <span className="text-xs mt-1 font-medium">{label}</span>
+    </button>
+  );
+}
+
+function GoogleMapsMockup() {
+  const [activeTab, setActiveTab] = useState('overview');
+  const businessData = {
+    name: "全齡輔具體驗展示中心 | 輪椅・電動床・長照補助諮詢",
+    rating: 4.9,
+    reviewCount: 486,
+    category: "醫療器材供應商",
+    address: "704台南市東區長榮路四段",
+    phone: "07-123-4567",
+    website: "www.anju-care-demo.com"
+  };
+  return (
+    <div className="flex flex-col h-screen bg-white font-sans text-gray-800 overflow-hidden md:flex-row">
+      <div className="w-full md:w-[420px] h-full flex flex-col border-r border-gray-200 bg-white shadow-xl z-10 overflow-hidden">
+        <div className="p-4 border-b border-gray-200 flex items-center shadow-sm z-20 bg-white">
+          <Menu className="text-gray-500 mr-4" size={24} />
+          <div className="flex-1 bg-white border border-gray-300 rounded-lg flex items-center px-3 py-2 shadow-sm">
+            <span className="text-gray-800 text-sm truncate">{businessData.name}</span>
+            <X className="ml-auto text-gray-400" size={16} />
+          </div>
+          <Search className="text-blue-600 ml-3" size={24} />
+        </div>
+      </div>
+      <div className="hidden md:flex flex-1 bg-gray-200 relative overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center">
+          <MapPin size={48} className="text-red-600 drop-shadow-2xl filter" fill="currentColor"/>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<GoogleMapsMockup />);
+</script>
+</body>
+</html>
